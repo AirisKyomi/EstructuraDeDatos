@@ -1,0 +1,1190 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase interactiva | Estructuras de datos en Python</title>
+<style>:root{--ink:#172033;--muted:#64748b;--blue:#2457a7;--cyan:#eaf4ff;--orange:#f28c28;--bg:#f4f7fb;--card:#fff;--line:#dce4ef;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#142b50,#2457a7);color:white;padding:48px 22px}
+.hero{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;color:#bcd5ff;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:10px 0}header p{max-width:760px;color:#e1ebfa;font-size:1.08rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
+nav a{color:var(--blue);text-decoration:none;font-weight:700;padding:8px 13px;border-radius:20px}nav a:hover{background:var(--cyan)}
+nav .tab-button{background:transparent;color:var(--blue);border:0;border-radius:20px;padding:8px 13px;font-weight:700;cursor:pointer}
+nav .tab-button:hover{background:var(--cyan)}
+nav .tab-button.active{background:var(--blue);color:#fff}
+main>section{display:none}
+main>section.active-tab{display:block}
+.password-modal{display:none;position:fixed;inset:0;z-index:20;background:rgba(10,20,35,.65);align-items:center;justify-content:center;padding:18px}
+.password-modal.open{display:flex}
+.password-box{width:min(420px,100%);background:#fff;border-radius:16px;padding:24px;box-shadow:0 18px 60px #0004}
+.password-box h3{margin:0 0 8px}
+.password-box p{color:var(--muted)}
+.password-box input{width:100%;padding:12px 14px;border:1px solid #b9c8dc;border-radius:9px;font-size:1rem;letter-spacing:2px;outline-color:var(--blue)}
+.password-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.password-error{min-height:1.3em;color:#b42318!important;font-size:.9rem;margin-bottom:0}
+main{max-width:1100px;margin:28px auto;padding:0 18px}
+section{scroll-margin-top:85px;margin:28px 0 44px}
+h2{font-size:1.9rem;margin:0 0 12px;color:#183a70}h3{margin:0 0 8px;color:#1f477f}
+.intro,.card,.exercise,.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #16365b0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.pill{display:inline-block;background:#eaf2ff;color:#2457a7;border-radius:20px;padding:3px 10px;font-size:.82rem;font-weight:700}
+pre{background:#101827;color:#e5edf8;padding:16px;border-radius:12px;overflow:auto;font:14px/1.55 Consolas,monospace}
+code{font-family:Consolas,monospace}.output{background:#edf8f2;border-left:4px solid var(--green);padding:10px 14px;border-radius:7px}
+.tip{background:#fff7e9;border-left:4px solid var(--orange);padding:12px 15px;border-radius:8px}
+.exercise{border-left:5px solid var(--orange)}.exercise p{margin:6px 0 12px}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}button.secondary{background:#e8eef7;color:#1e416f}
+.solution{display:none;margin-top:14px}.solution.show{display:block}
+footer{text-align:center;padding:30px;color:var(--muted)}
+.small{font-size:.9rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#edf3fb}</style>
+<header>
+  <div class="hero">
+    <div class="eyebrow">Material de formación · Python</div>
+    <h1>Estructuras de datos</h1>
+    <p>Clase interactiva por pestañas para comprender, comparar y practicar 
+      <b>conjuntos, listas, tuplas y diccionarios</b>. Incluye explicaciones paso a paso, ejemplos ejecutables como referencia y retos para los aprendices.
+    </p>
+    <span class="pill">ADSO · CTM</span>
+    <div style="margin-top:18px;color:#e1ebfa;font-weight:600">Elaborado por: Instructor Luis Carlos Maturana
+      <br>
+  Programa: Análisis y Desarrollo de Software (ADSO) · CTM
+    </div>
+  </div>
+</header>
+<nav aria-label="Temas de la clase">
+  <button class="tab-button active" data-tab="conceptos">Conceptos</button>
+  <button class="tab-button" data-tab="conjuntos">Conjuntos</button>
+  <button class="tab-button" data-tab="listas">Listas</button>
+  <button class="tab-button" data-tab="tuplas">Tuplas</button>
+  <button class="tab-button" data-tab="diccionarios">Diccionarios</button>
+  <button class="tab-button" data-tab="comparacion">Comparación</button>
+  <button class="tab-button" data-tab="proyectos">Proyectos</button>
+  <button class="tab-button" data-tab="cierre">Cierre</button>
+</nav>
+<main>
+  <section id="conceptos" class="active-tab">
+    <h2>1. ¿Qué son las estructuras de datos?</h2>
+    <div class="intro">
+      <p>Una estructura de datos permite reunir varios elementos bajo una misma variable y organizarlos para consultarlos, recorrerlos, modificarlos o procesarlos. En lugar de crear una variable independiente para cada dato, podemos agrupar la información según la necesidad del programa.</p>
+      <p>
+        <b>Ejemplo cotidiano:</b> una aplicación académica puede guardar los nombres de aprendices, las notas de una evaluación, los datos de un instructor o los cursos disponibles.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Organizar</h3>
+        <p>Agrupar información relacionada.</p>
+      </div>
+      <div class="card">
+        <h3>Consultar</h3>
+        <p>Encontrar datos por posición, clave o pertenencia.</p>
+      </div>
+      <div class="card">
+        <h3>Procesar</h3>
+        <p>Recorrer, filtrar, ordenar, agregar o eliminar elementos.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <b>Pregunta para iniciar:</b> si necesitamos almacenar los nombres de 30 aprendices, ¿sería práctico crear 30 variables? Una lista permite administrar todos esos nombres en una sola estructura.
+    </div>
+  </section>
+  <section id="conjuntos">
+    <h2>2. Conjuntos — 
+      <code>set</code>
+    </h2>
+    <div class="intro">
+      <p>Un conjunto almacena elementos 
+        <b>sin duplicados</b> y no mantiene un orden de posiciones. Se crea con llaves 
+        <code>{}</code> cuando contiene elementos, o con 
+        <code>set()</code> para crear uno vacío. Sus elementos no se modifican directamente, pero podemos agregar o retirar elementos.
+      </p>
+      <span class="pill">Sin duplicados</span> 
+      <span class="pill">No indexado</span> 
+      <span class="pill">Mutable como colección</span>
+    </div>
+    <div class="card">
+      <h3>Crear y consultar</h3>
+      <pre class="language-markup">animales = {"perro", "gato", "vaca", "gato"}
+print(animales)              # "gato" aparece una sola vez
+
+for animal in animales:
+    print(animal)
+
+print("perro" in animales)   # True
+print("pez" not in animales) # True</pre>
+      <p class="small">El orden de impresión puede variar. No se debe acceder a un conjunto mediante posiciones como 
+        <code>animales[0]</code>.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Agregar</h3>
+        <pre class="language-markup">frutas = {"pera", "mango"}
+frutas.add("uva")
+frutas.update(["kiwi", "piña"])
+print(frutas)</pre>
+      </div>
+      <div class="card">
+        <h3>Eliminar</h3>
+        <pre class="language-markup">frutas.remove("pera")  # Error si no existe
+frutas.discard("papaya") # No falla si no existe
+eliminada = frutas.pop() # Retira un elemento
+frutas.clear()           # Vacía el set</pre>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ejemplo explicado: quitar nombres repetidos</h3>
+      <pre class="language-markup">inscritos = ["Ana", "Luis", "Ana", "Pedro", "Luis"]
+unicos = set(inscritos)
+print(unicos)</pre>
+      <div class="output">Resultado: un conjunto con Ana, Luis y Pedro, sin repeticiones. El orden puede cambiar.</div>
+    </div>
+    <div class="card">
+      <h3>Operadores de conjuntos</h3>
+      <p>Los operadores permiten comparar y combinar conjuntos de manera eficiente. Recuerda que los conjuntos contienen elementos únicos y no tienen posiciones fijas.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Operación</th>
+            <th>Operador</th>
+            <th>¿Qué devuelve?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unión</td>
+            <td>
+              <code>|</code>
+            </td>
+            <td>Todos los elementos de ambos conjuntos, sin repetir.</td>
+          </tr>
+          <tr>
+            <td>Intersección</td>
+            <td>
+              <code>&amp;</code>
+            </td>
+            <td>Solo los elementos que aparecen en los dos conjuntos.</td>
+          </tr>
+          <tr>
+            <td>Diferencia</td>
+            <td>
+              <code>-</code>
+            </td>
+            <td>Los elementos del primer conjunto que no están en el segundo.</td>
+          </tr>
+          <tr>
+            <td>Diferencia simétrica</td>
+            <td>
+              <code>^</code>
+            </td>
+            <td>Los elementos que están en uno u otro conjunto, pero no en ambos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Unión 
+          <code>|</code>
+        </h3>
+        <p>Combina los elementos de ambos conjuntos. Los elementos compartidos aparecen una sola vez.</p>
+        <pre class="language-markup">A = {1, 2, 3}
+B = {3, 4, 5}
+print(A | B)</pre>
+        <div class="output">{1, 2, 3, 4, 5}</div>
+      </div>
+      <div class="card">
+        <h3>2. Intersección 
+          <code>&amp;</code>
+        </h3>
+        <p>Obtiene únicamente los elementos que están presentes en ambos conjuntos.</p>
+        <pre class="language-markup">A = {1, 2, 3}
+B = {3, 4, 5}
+print(A &amp; B)</pre>
+        <div class="output">{3}</div>
+      </div>
+      <div class="card">
+        <h3>3. Diferencia 
+          <code>-</code>
+        </h3>
+        <p>Devuelve los elementos del primer conjunto que no aparecen en el segundo. El orden de los conjuntos importa.</p>
+        <pre class="language-markup">A = {1, 2, 3}
+B = {3, 4, 5}
+print(A - B) # {1, 2}
+print(B - A) # {4, 5}</pre>
+      </div>
+      <div class="card">
+        <h3>4. Diferencia simétrica 
+          <code>^</code>
+        </h3>
+        <p>Devuelve los elementos que pertenecen a uno de los conjuntos, excluyendo los que comparten.</p>
+        <pre class="language-markup">A = {1, 2, 3}
+B = {3, 4, 5}
+print(A ^ B)</pre>
+        <div class="output">{1, 2, 4, 5}</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>5. Combinar operadores</h3>
+      <p>Se pueden combinar operaciones para resolver consultas más específicas. Los paréntesis permiten indicar qué operación se realiza primero.</p>
+      <pre class="language-markup">ventas = {"ana", "carlos", "luis"}
+inventarios = {"carlos", "luis", "maria"}
+reportes = {"luis", "pedro"}
+
+resultado = (ventas &amp; inventarios) - reportes
+print(resultado)</pre>
+      <div class="output">Resultado: {'carlos'}. Primero se encuentran quienes están en ventas e inventarios; después se excluyen quienes aparecen en reportes.</div>
+    </div>
+    <div class="tip">
+      <b>Importante:</b> la diferencia no es conmutativa: 
+      <code>A - B</code> puede producir un resultado distinto de 
+      <code>B - A</code>. En cambio, la unión, intersección y diferencia simétrica son conmutativas.
+    </div>
+    <h3>Ejercicios propuestos</h3>
+    <div class="exercise">
+      <b>Conjunto 1 · Participantes únicos</b>
+      <p>Dada la lista 
+        <code>["Sofía", "Carlos", "Sofía", "Mateo", "Laura", "Carlos"]</code>, conviértela en un conjunto y muestra cuántos participantes diferentes hay.
+      </p>
+      <button onclick="reveal('s1')">Ver solución (requiere clave)</button>
+      <div id="s1" class="solution">
+        <pre class="language-markup">nombres = ["Sofía", "Carlos", "Sofía", "Mateo", "Laura", "Carlos"]
+unicos = set(nombres)
+print(unicos)
+print("Total:", len(unicos))</pre>
+        <div class="output">Total: 4 participantes diferentes.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Conjunto 2 · Control de asistencia</b>
+      <p>Crea un conjunto con los aprendices presentes. Agrega dos nombres nuevos y verifica si "Daniel" está presente.</p>
+      <button onclick="reveal('s2')">Ver solución (requiere clave)</button>
+      <div id="s2" class="solution">
+        <pre class="language-markup">presentes = {"Ana", "Daniel", "Luisa"}
+presentes.add("Mario")
+presentes.add("Camila")
+print("Daniel" in presentes)
+print(presentes)</pre>
+        <div class="output">La consulta devuelve True porque Daniel pertenece al conjunto.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Conjunto 3 · Comparar cursos</b>
+      <p>Dados 
+        <code>python = {"Ana", "Luis", "Sara"}</code> y 
+        <code>sql = {"Luis", "Sara", "Pedro"}</code>, muestra los aprendices que están inscritos en ambos cursos. (Reto: utiliza el operador 
+        <code>&amp;</code>).
+      </p>
+      <button onclick="reveal('s3')">Ver solución (requiere clave)</button>
+      <div id="s3" class="solution">
+        <pre class="language-markup">python = {"Ana", "Luis", "Sara"}
+sql = {"Luis", "Sara", "Pedro"}
+comunes = python &amp; sql
+print(comunes)</pre>
+        <div class="output">Resultado: {'Luis', 'Sara'} (el orden puede variar).</div>
+      </div>
+    </div>
+    <div class="card homework">
+      <h3>Trabajo autónomo · 5 ejercicios para desarrollar fuera de clase</h3>
+      <p>Resuelve los siguientes enunciados en Python. Entrega el código fuente y una breve explicación de la estructura de datos utilizada.</p>
+      <ol>
+        <li>Una institución ofrece cursos de Python, Java y SQL. Crea tres conjuntos con los documentos de los aprendices inscritos en cada curso. Muestra la unión de los tres conjuntos.</li>
+        <li>Con dos conjuntos de aprendices inscritos en Python y SQL, encuentra quiénes están en ambos cursos usando intersección.</li>
+        <li>Con los conjuntos de inscritos en dos cursos, muestra quiénes están en Python pero no en SQL. Luego invierte la operación y explica por qué cambia el resultado.</li>
+        <li>Una academia tiene dos clubes. Utiliza diferencia simétrica para identificar a los aprendices que pertenecen solamente a uno de los clubes.</li>
+        <li>Define conjuntos de usuarios que realizaron compras, actualizaron inventario y generaron reportes. Combina intersección y diferencia para encontrar quienes compraron y actualizaron inventario, pero no generaron reportes.</li>
+      </ol>
+    </div>
+  </section>
+  <section id="listas">
+    <h2>3. Listas — 
+      <code>list</code>
+    </h2>
+    <div class="intro">
+      <p>Una lista es una colección 
+        <b>ordenada, modificable y que permite duplicados</b>. Se crea con corchetes 
+        <code>[]</code>. Cada elemento tiene un índice: el primero es 
+        <code>0</code> y el último es 
+        <code>len(lista)-1</code>. Puede almacenar diferentes tipos de datos.
+      </p>
+      <span class="pill">Ordenada</span> 
+      <span class="pill">Mutable</span> 
+      <span class="pill">Permite duplicados</span>
+    </div>
+    <div class="card">
+      <h3>Crear, contar y acceder</h3>
+      <pre class="language-markup">aprendices = ["Ana", "Luis", "Sara", "Luis"]
+print(aprendices)       # Lista completa
+print(len(aprendices)) # 4 elementos
+print(aprendices[0])   # Ana
+print(aprendices[-1])  # Luis</pre>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Modificar e insertar</h3>
+        <pre class="language-markup">colores = ["azul", "rojo", "verde"]
+colores[1] = "amarillo"
+colores.insert(1, "negro")
+print(colores)</pre>
+      </div>
+      <div class="card">
+        <h3>Agregar y ampliar</h3>
+        <pre class="language-markup">notas = [3.5, 4.0]
+notas.append(4.8)
+notas.extend([3.2, 4.5])
+print(notas)</pre>
+        <p>
+          <code>append()</code> agrega un elemento; 
+          <code>extend()</code> agrega los elementos de un iterable.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Eliminar</h3>
+        <pre class="language-markup">frutas = ["pera", "mora", "pera"]
+frutas.remove("pera") # Primera coincidencia
+ultimo = frutas.pop() # Último si no hay índice
+print(frutas, ultimo)</pre>
+      </div>
+      <div class="card">
+        <h3>Recorrer y ordenar</h3>
+        <pre class="language-markup">numeros = [8, 2, 10, 4]
+for numero in numeros:
+    print(numero)
+
+numeros.sort()                  # Ascendente
+numeros.sort(reverse=True)      # Descendente
+print(numeros)</pre>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ejemplo explicado: calcular un promedio</h3>
+      <pre class="language-markup">notas = [4.0, 3.5, 4.5, 5.0]
+suma = 0
+for nota in notas:
+    suma += nota
+promedio = suma / len(notas)
+print("Promedio:", promedio)</pre>
+      <div class="output">Promedio: 4.25</div>
+    </div>
+    <h3>Ejercicios propuestos</h3>
+    <div class="exercise">
+      <b>Lista 1 · Suma de valores</b>
+      <p>Crea una función 
+        <code>sumar_lista(lista)</code> que reciba una lista de números y retorne la suma de todos sus elementos. Prueba con 
+        <code>[5, 8, 2, 10]</code>.
+      </p>
+      <button onclick="reveal('l1')">Ver solución (requiere clave)</button>
+      <div id="l1" class="solution">
+        <pre class="language-markup">def sumar_lista(lista):
+    suma = 0
+    for numero in lista:
+        suma += numero
+    return suma
+
+print(sumar_lista([5, 8, 2, 10]))</pre>
+        <div class="output">Resultado: 25.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Lista 2 · Separar pares e impares</b>
+      <p>Recorre la lista 
+        <code>[12, 7, 9, 4, 6, 3, 10]</code> y construye dos listas: una con números pares y otra con impares.
+      </p>
+      <button onclick="reveal('l2')">Ver solución (requiere clave)</button>
+      <div id="l2" class="solution">
+        <pre class="language-markup">numeros = [12, 7, 9, 4, 6, 3, 10]
+pares = []
+impares = []
+
+for n in numeros:
+    if n % 2 == 0:
+        pares.append(n)
+    else:
+        impares.append(n)
+
+print("Pares:", pares)
+print("Impares:", impares)</pre>
+        <div class="output">Pares: [12, 4, 6, 10]. Impares: [7, 9, 3].</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Lista 3 · Filtrar frutas</b>
+      <p>Partiendo de 
+        <code>["aguacate", "pera", "arándano", "mango", "anon"]</code>, crea una nueva lista con las frutas cuyo nombre comienza por la letra "a".
+      </p>
+      <button onclick="reveal('l3')">Ver solución (requiere clave)</button>
+      <div id="l3" class="solution">
+        <pre class="language-markup">frutas = ["aguacate", "pera", "arándano", "mango", "anon"]
+resultado = []
+
+for fruta in frutas:
+    if fruta.lower().startswith("a"):
+        resultado.append(fruta)
+
+print(resultado)</pre>
+        <div class="output">Resultado: ['aguacate', 'arándano', 'anon'].</div>
+      </div>
+    </div>
+    <div class="card homework">
+      <h3>Trabajo autónomo · 5 ejercicios para desarrollar fuera de clase</h3>
+      <p>Resuelve los siguientes enunciados en Python. Entrega el código fuente y una breve explicación de la estructura de datos utilizada.</p>
+      <ol>
+        <li>Crea una lista con las temperaturas registradas durante siete días. Calcula y muestra el promedio, la temperatura mayor y la menor.</li>
+        <li>Construye una lista de diez números enteros. Genera dos listas nuevas: una con los pares y otra con los impares.</li>
+        <li>Desarrolla un programa que permita agregar nombres a una lista hasta que el usuario escriba FIN. Después muestra la lista y la cantidad de nombres registrados.</li>
+        <li>Dada una lista de productos con algunos nombres repetidos, construye una nueva lista sin eliminar el orden de la primera aparición de cada producto.</li>
+        <li>Crea una lista de notas. Permite modificar una nota por su posición, ordenar las notas de menor a mayor y mostrar cuántas son iguales o superiores a 3.0.</li>
+      </ol>
+    </div>
+  </section>
+  <section id="tuplas">
+    <h2>4. Tuplas — 
+      <code>tuple</code>
+    </h2>
+    <div class="intro">
+      <p>Una tupla es una colección 
+        <b>ordenada e inmutable</b>. Se parece a una lista, pero después de crearla no podemos cambiar, agregar ni eliminar directamente sus elementos. Se suele escribir con paréntesis 
+        <code>()</code>. Se consulta mediante índices.
+      </p>
+      <span class="pill">Ordenada</span> 
+      <span class="pill">Inmutable</span> 
+      <span class="pill">Permite duplicados</span>
+    </div>
+    <div class="card">
+      <h3>Crear y acceder</h3>
+      <pre class="language-markup">aprendiz = ("María", "ADSO", 2026)
+print(aprendiz[0])  # María
+print(aprendiz[1])  # ADSO
+
+vacia = ()
+una_posicion = ("Python",) # La coma es necesaria</pre>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Convertir para modificar</h3>
+        <pre class="language-markup">datos = ("Ana", 20, "ADSO")
+temporal = list(datos)
+temporal[1] = 21
+datos = tuple(temporal)
+print(datos)</pre>
+      </div>
+      <div class="card">
+        <h3>Concatenar y excluir</h3>
+        <pre class="language-markup">colores = ("azul", "rojo")
+colores = colores + ("verde",)
+
+sin_rojo = tuple(
+    color for color in colores if color != "rojo"
+)
+print(sin_rojo)</pre>
+      </div>
+      <div class="card">
+        <h3>Desempaquetar</h3>
+        <pre class="language-markup">persona = ("Carlos", 25, "Medellín")
+nombre, edad, ciudad = persona
+print(nombre, edad, ciudad)
+
+numeros = (10, 20, 30, 40)
+primero, *resto = numeros
+print(primero, resto)</pre>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ejemplo explicado: devolver varios resultados</h3>
+      <pre class="language-markup">def calcular(a, b):
+    suma = a + b
+    resta = a - b
+    return suma, resta
+
+resultado = calcular(10, 4)
+print(resultado)  # (14, 6)
+suma, resta = calcular(10, 4)
+print("Suma:", suma)
+print("Resta:", resta)</pre>
+      <div class="output">La función retorna una tupla con los dos resultados, que luego se pueden desempaquetar.</div>
+    </div>
+    <h3>Ejercicios propuestos</h3>
+    <div class="exercise">
+      <b>Tupla 1 · Datos de un aprendiz</b>
+      <p>Crea una tupla con nombre, programa y ficha. Muestra por separado el nombre y el programa usando índices.</p>
+      <button onclick="reveal('t1')">Ver solución (requiere clave)</button>
+      <div id="t1" class="solution">
+        <pre class="language-markup">aprendiz = ("Valentina", "ADSO", 3408936)
+print("Nombre:", aprendiz[0])
+print("Programa:", aprendiz[1])</pre>
+        <div class="output">Nombre: Valentina. Programa: ADSO.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Tupla 2 · Actualizar mediante conversión</b>
+      <p>Dada la tupla 
+        <code>("Teclado", 45000, 10)</code>, cambia la cantidad a 15 convirtiendo temporalmente la tupla en lista.
+      </p>
+      <button onclick="reveal('t2')">Ver solución (requiere clave)</button>
+      <div id="t2" class="solution">
+        <pre class="language-markup">producto = ("Teclado", 45000, 10)
+temporal = list(producto)
+temporal[2] = 15
+producto = tuple(temporal)
+print(producto)</pre>
+        <div class="output">('Teclado', 45000, 15).</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Tupla 3 · Desempaquetar y calcular</b>
+      <p>Una tupla contiene tres notas: 
+        <code>(4.0, 3.5, 5.0)</code>. Desempaqueta los valores en tres variables y calcula el promedio.
+      </p>
+      <button onclick="reveal('t3')">Ver solución (requiere clave)</button>
+      <div id="t3" class="solution">
+        <pre class="language-markup">notas = (4.0, 3.5, 5.0)
+n1, n2, n3 = notas
+promedio = (n1 + n2 + n3) / 3
+print("Promedio:", promedio)</pre>
+        <div class="output">Promedio: 4.166666666666667 (aproximadamente 4.17).</div>
+      </div>
+    </div>
+    <div class="card homework">
+      <h3>Trabajo autónomo · 5 ejercicios para desarrollar fuera de clase</h3>
+      <p>Resuelve los siguientes enunciados en Python. Entrega el código fuente y una breve explicación de la estructura de datos utilizada.</p>
+      <ol>
+        <li>Crea una tupla con los nombres de los meses del año. Muestra el primer mes, el último mes y la cantidad de elementos.</li>
+        <li>Registra en una tupla los datos de una ubicación: nombre del lugar, latitud y longitud. Muestra cada dato mediante su índice.</li>
+        <li>Crea una tupla con cinco números y calcula la suma y el promedio recorriendo sus elementos.</li>
+        <li>Desempaqueta una tupla con nombre, programa y número de ficha en tres variables y muestra un mensaje con la información.</li>
+        <li>Escribe una función que reciba dos números y retorne una tupla con la suma, resta, multiplicación y división (si el divisor no es cero).</li>
+      </ol>
+    </div>
+  </section>
+  <section id="diccionarios">
+    <h2>5. Diccionarios — 
+      <code>dict</code>
+    </h2>
+    <div class="intro">
+      <p>Un diccionario almacena información en pares 
+        <b>clave: valor</b>. Cada clave debe ser única y permite localizar su valor sin utilizar posiciones numéricas. Los diccionarios son mutables: podemos agregar, consultar, modificar y eliminar pares.
+      </p>
+      <span class="pill">Clave y valor</span> 
+      <span class="pill">Claves únicas</span> 
+      <span class="pill">Mutable</span>
+    </div>
+    <div class="card">
+      <h3>Crear, consultar y modificar</h3>
+      <pre class="language-markup">aprendiz = {
+    "nombre": "Andrés",
+    "programa": "ADSO",
+    "nota": 4.5
+}
+print(aprendiz["nombre"])
+print(aprendiz.get("correo", "No registrado"))
+
+aprendiz["nota"] = 4.8       # Modificar
+aprendiz["correo"] = "andres@ejemplo.com" # Agregar
+print(aprendiz)</pre>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Recorrer</h3>
+        <pre class="language-markup">for clave, valor in aprendiz.items():
+    print(clave, ":", valor)
+
+for clave in aprendiz:
+    print(clave)</pre>
+      </div>
+      <div class="card">
+        <h3>Llaves y valores</h3>
+        <pre class="language-markup">print(aprendiz.keys())
+print(aprendiz.values())
+print(aprendiz.items())</pre>
+      </div>
+      <div class="card">
+        <h3>Copiar y eliminar</h3>
+        <pre class="language-markup">copia = aprendiz.copy()
+nota_eliminada = copia.pop("nota")
+print(nota_eliminada)
+print(copia)</pre>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Ejemplo explicado: inventario</h3>
+      <pre class="language-markup">inventario = {
+    "mouse": 12,
+    "teclado": 8,
+    "monitor": 5
+}
+inventario["mouse"] += 3
+inventario["audifonos"] = 10
+
+for producto, cantidad in inventario.items():
+    print(producto, ":", cantidad)</pre>
+      <div class="output">El programa actualiza la cantidad de mouse, registra audífonos y recorre el inventario.</div>
+    </div>
+    <h3>Ejercicios propuestos</h3>
+    <div class="exercise">
+      <b>Diccionario 1 · Notas por asignatura</b>
+      <p>Solicita o define cinco asignaturas con sus notas y guárdalas en un diccionario. Al final, muestra todas las asignaturas y sus notas.</p>
+      <button onclick="reveal('d1')">Ver solución (requiere clave)</button>
+      <div id="d1" class="solution">
+        <pre class="language-markup">notas = {}
+for i in range(5):
+    asignatura = input("Asignatura: ")
+    nota = float(input("Nota: "))
+    notas[asignatura] = nota
+
+for asignatura, nota in notas.items():
+    print(asignatura, ":", nota)</pre>
+        <div class="output">Cada asignatura se almacena como clave y su nota como valor. Si se repite una clave, se actualiza su valor.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Diccionario 2 · Directorio de aprendices</b>
+      <p>Con una lista de documentos y otra de nombres, construye un diccionario donde el documento sea la clave y el nombre sea el valor.</p>
+      <button onclick="reveal('d2')">Ver solución (requiere clave)</button>
+      <div id="d2" class="solution">
+        <pre class="language-markup">documentos = ["1001", "1002", "1003"]
+nombres = ["Laura", "Mateo", "Sara"]
+
+directorio = {}
+for i in range(len(documentos)):
+    directorio[documentos[i]] = nombres[i]
+
+print(directorio)</pre>
+        <div class="output">Resultado: {'1001': 'Laura', '1002': 'Mateo', '1003': 'Sara'}.</div>
+      </div>
+    </div>
+    <div class="exercise">
+      <b>Diccionario 3 · Registro con salario</b>
+      <p>Amplía el ejercicio anterior: ahora cada documento debe relacionarse con una lista que contenga el nombre y el salario del usuario.</p>
+      <button onclick="reveal('d3')">Ver solución (requiere clave)</button>
+      <div id="d3" class="solution">
+        <pre class="language-markup">documentos = ["1001", "1002", "1003"]
+nombres = ["Laura", "Mateo", "Sara"]
+salarios = [1800000, 2100000, 1950000]
+
+usuarios = {}
+for i in range(len(documentos)):
+    usuarios[documentos[i]] = [nombres[i], salarios[i]]
+
+print(usuarios)</pre>
+        <div class="output">Cada clave es un documento y su valor es una lista [nombre, salario].</div>
+      </div>
+    </div>
+    <div class="card homework">
+      <h3>Trabajo autónomo · 5 ejercicios para desarrollar fuera de clase</h3>
+      <p>Resuelve los siguientes enunciados en Python. Entrega el código fuente y una breve explicación de la estructura de datos utilizada.</p>
+      <ol>
+        <li>Crea un diccionario que almacene cinco productos usando el código como clave y el nombre como valor. Permite consultar un producto por su código.</li>
+        <li>Construye un diccionario con el nombre de cinco aprendices y sus respectivas notas. Calcula el promedio general y muestra quién obtuvo la nota más alta.</li>
+        <li>Desarrolla un directorio de contactos que permita agregar, buscar, actualizar y eliminar contactos usando el número de documento como clave.</li>
+        <li>Crea un diccionario de inventario donde cada producto tenga nombre, precio y cantidad. Calcula el valor total del inventario.</li>
+        <li>Construye un sistema de votación que almacene el nombre de cada candidato y la cantidad de votos. Registra votos, evita candidatos inexistentes y muestra el ganador.</li>
+      </ol>
+    </div>
+  </section>
+  <section id="comparacion">
+    <h2>6. ¿Cuál estructura debo utilizar?</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Estructura</th>
+            <th>Orden</th>
+            <th>¿Se puede modificar?</th>
+            <th>¿Permite duplicados?</th>
+            <th>Acceso principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <b>Lista</b>
+            </td>
+            <td>Sí</td>
+            <td>Sí</td>
+            <td>Sí</td>
+            <td>Índice</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Tupla</b>
+            </td>
+            <td>Sí</td>
+            <td>No</td>
+            <td>Sí</td>
+            <td>Índice</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Conjunto</b>
+            </td>
+            <td>No</td>
+            <td>Sí, agregando/eliminando</td>
+            <td>No</td>
+            <td>Pertenencia / recorrido</td>
+          </tr>
+          <tr>
+            <td>
+              <b>Diccionario</b>
+            </td>
+            <td>Conserva inserción</td>
+            <td>Sí</td>
+            <td>Claves no repetidas</td>
+            <td>Clave</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">
+      <b>Para recordar:</b> usa una lista para una secuencia que cambia; una tupla para datos que no deben cambiar; un conjunto para valores únicos; y un diccionario cuando cada dato necesita una clave descriptiva.
+    </div>
+  </section>
+  <section id="cierre">
+    <h2>8. Cierre de la clase</h2>
+    <div class="intro">
+      <p>Antes de terminar, cada aprendiz debe poder explicar con sus propias palabras las diferencias entre las cuatro estructuras y justificar cuál utilizaría en un caso práctico.</p>
+      <ul>
+        <li>¿Qué estructura usarías para almacenar los productos de un carrito de compras?</li>
+        <li>¿Cuál usarías para evitar registrar dos veces el mismo código de producto?</li>
+        <li>¿Cuál utilizarías para representar los datos fijos de una coordenada (x, y)?</li>
+        <li>¿Cuál elegirías para guardar el nombre, correo y teléfono de un cliente mediante etiquetas?</li>
+      </ul>
+    </div>
+  </section>
+  <section id="proyectos">
+    <h2>7. Proyectos integradores propuestos</h2>
+    <div class="intro">
+      <p>Estos proyectos permiten combinar 
+        <b>listas, conjuntos y diccionarios</b> en programas pequeños de consola. Las soluciones están ocultas para que los aprendices intenten resolver primero cada enunciado.
+      </p>
+      <div class="tip">
+        <b>Condición:</b> en estos proyectos no se deben utilizar tuplas. Se deben aplicar listas, conjuntos y diccionarios, además de ciclos, condicionales y funciones cuando corresponda.
+      </div>
+    </div>
+    <div class="exercise">
+      <h3>Proyecto 1 · Sistema de gestión de aprendices</h3>
+      <p>
+        <b>Enunciado:</b> desarrollar un programa que permita registrar aprendices de un grupo ADSO. Para cada aprendiz se debe guardar documento, nombre y edad. El sistema debe permitir:
+      </p>
+      <ul>
+        <li>Registrar aprendices evitando documentos repetidos.</li>
+        <li>Consultar la información de un aprendiz por su documento.</li>
+        <li>Mostrar el listado completo de aprendices.</li>
+        <li>Actualizar la edad de un aprendiz.</li>
+        <li>Eliminar un aprendiz del registro.</li>
+        <li>Mostrar cuántos aprendices están registrados.</li>
+      </ul>
+      <p>
+        <b>Estructuras sugeridas:</b> un diccionario para almacenar la información de cada aprendiz, otro diccionario general usando el documento como clave y un conjunto para controlar documentos únicos.
+      </p>
+      <button onclick="reveal('p1')">Ver solución (requiere clave)</button>
+      <div id="p1" class="solution">
+        <pre class="language-markup">aprendices = {}
+documentos = set()
+
+def registrar():
+    documento = input("Documento: ")
+
+    if documento in documentos:
+        print("Ya existe un aprendiz con ese documento")
+        return
+
+    nombre = input("Nombre: ")
+    edad = int(input("Edad: "))
+
+    aprendices[documento] = {
+        "nombre": nombre,
+        "edad": edad
+    }
+    documentos.add(documento)
+    print("Aprendiz registrado")
+
+def consultar():
+    documento = input("Documento a consultar: ")
+
+    if documento in aprendices:
+        print(aprendices[documento])
+    else:
+        print("Aprendiz no encontrado")
+
+def listar():
+    if len(aprendices) == 0:
+        print("No hay aprendices registrados")
+    else:
+        for documento, datos in aprendices.items():
+            print(documento, datos["nombre"], datos["edad"])
+
+def actualizar():
+    documento = input("Documento: ")
+
+    if documento in aprendices:
+        nueva_edad = int(input("Nueva edad: "))
+        aprendices[documento]["edad"] = nueva_edad
+        print("Información actualizada")
+    else:
+        print("Aprendiz no encontrado")
+
+def eliminar():
+    documento = input("Documento: ")
+
+    if documento in aprendices:
+        del aprendices[documento]
+        documentos.discard(documento)
+        print("Aprendiz eliminado")
+    else:
+        print("Aprendiz no encontrado")
+
+while True:
+    print("\\n--- GESTIÓN DE APRENDICES ---")
+    print("1. Registrar")
+    print("2. Consultar")
+    print("3. Listar")
+    print("4. Actualizar edad")
+    print("5. Eliminar")
+    print("6. Cantidad de aprendices")
+    print("7. Salir")
+
+    opcion = input("Seleccione: ")
+
+    if opcion == "1":
+        registrar()
+    elif opcion == "2":
+        consultar()
+    elif opcion == "3":
+        listar()
+    elif opcion == "4":
+        actualizar()
+    elif opcion == "5":
+        eliminar()
+    elif opcion == "6":
+        print("Total:", len(aprendices))
+    elif opcion == "7":
+        break
+    else:
+        print("Opción no válida")</pre>
+        <p>
+          <b>Explicación:</b> el diccionario 
+          <code>aprendices</code> guarda cada registro identificado por documento. El conjunto 
+          <code>documentos</code> facilita validar que no se repita un documento. Cada registro interno también es un diccionario.
+        </p>
+      </div>
+    </div>
+    <div class="exercise">
+      <h3>Proyecto 2 · Inventario de una tienda tecnológica</h3>
+      <p>
+        <b>Enunciado:</b> crear un programa de consola para administrar los productos de una tienda tecnológica. Cada producto tendrá código, nombre, precio y cantidad disponible. El sistema debe permitir:
+      </p>
+      <ul>
+        <li>Registrar productos sin repetir códigos.</li>
+        <li>Consultar un producto por código.</li>
+        <li>Mostrar todos los productos.</li>
+        <li>Registrar la entrada de unidades al inventario.</li>
+        <li>Registrar una venta, descontando unidades disponibles.</li>
+        <li>Mostrar los productos agotados.</li>
+      </ul>
+      <p>
+        <b>Estructuras sugeridas:</b> diccionario para los productos, conjunto para controlar códigos y lista para registrar las ventas realizadas.
+      </p>
+      <button onclick="reveal('p2')">Ver solución (requiere clave)</button>
+      <div id="p2" class="solution">
+        <pre class="language-markup">productos = {}
+codigos = set()
+ventas = []
+
+def registrar_producto():
+    codigo = input("Código: ")
+
+    if codigo in codigos:
+        print("El código ya está registrado")
+        return
+
+    nombre = input("Nombre: ")
+    precio = float(input("Precio: "))
+    cantidad = int(input("Cantidad inicial: "))
+
+    productos[codigo] = {
+        "nombre": nombre,
+        "precio": precio,
+        "cantidad": cantidad
+    }
+    codigos.add(codigo)
+    print("Producto registrado")
+
+def mostrar_productos():
+    for codigo, datos in productos.items():
+        print(codigo, datos)
+
+def consultar_producto():
+    codigo = input("Código: ")
+
+    if codigo in productos:
+        print(productos[codigo])
+    else:
+        print("Producto no encontrado")
+
+def ingresar_unidades():
+    codigo = input("Código: ")
+
+    if codigo in productos:
+        unidades = int(input("Unidades que ingresan: "))
+        productos[codigo]["cantidad"] += unidades
+        print("Inventario actualizado")
+    else:
+        print("Producto no encontrado")
+
+def vender():
+    codigo = input("Código del producto: ")
+
+    if codigo not in productos:
+        print("Producto no encontrado")
+        return
+
+    unidades = int(input("Cantidad a vender: "))
+
+    if unidades &lt;= 0:
+        print("La cantidad debe ser mayor que cero")
+    elif unidades &lt;= productos[codigo]["cantidad"]:
+        productos[codigo]["cantidad"] -= unidades
+
+        total = unidades * productos[codigo]["precio"]
+        ventas.append({
+            "producto": productos[codigo]["nombre"],
+            "unidades": unidades,
+            "total": total
+        })
+        print("Venta registrada. Total:", total)
+    else:
+        print("No hay unidades suficientes")
+
+def agotados():
+    encontrados = False
+
+    for codigo, datos in productos.items():
+        if datos["cantidad"] == 0:
+            print(codigo, datos["nombre"])
+            encontrados = True
+
+    if not encontrados:
+        print("No hay productos agotados")
+
+while True:
+    print("\\n--- INVENTARIO TECNOLÓGICO ---")
+    print("1. Registrar producto")
+    print("2. Consultar producto")
+    print("3. Mostrar inventario")
+    print("4. Ingresar unidades")
+    print("5. Registrar venta")
+    print("6. Mostrar agotados")
+    print("7. Mostrar ventas")
+    print("8. Salir")
+
+    opcion = input("Seleccione: ")
+
+    if opcion == "1":
+        registrar_producto()
+    elif opcion == "2":
+        consultar_producto()
+    elif opcion == "3":
+        mostrar_productos()
+    elif opcion == "4":
+        ingresar_unidades()
+    elif opcion == "5":
+        vender()
+    elif opcion == "6":
+        agotados()
+    elif opcion == "7":
+        for venta in ventas:
+            print(venta)
+    elif opcion == "8":
+        break
+    else:
+        print("Opción no válida")</pre>
+        <p>
+          <b>Explicación:</b> los productos se identifican mediante un código que funciona como clave del diccionario. El conjunto evita códigos repetidos. La lista 
+          <code>ventas</code> conserva un historial sencillo de las operaciones realizadas.
+        </p>
+      </div>
+    </div>
+    <div class="exercise">
+      <h3>Proyecto 3 · Control de cursos e inscripciones</h3>
+      <p>
+        <b>Enunciado:</b> desarrollar una aplicación de consola para administrar cursos de formación. El programa debe permitir:
+      </p>
+      <ul>
+        <li>Crear cursos con un código y un nombre.</li>
+        <li>Inscribir aprendices en un curso.</li>
+        <li>Evitar que un aprendiz quede inscrito dos veces en el mismo curso.</li>
+        <li>Consultar los aprendices inscritos en un curso.</li>
+        <li>Consultar los cursos en los que participa un aprendiz.</li>
+        <li>Mostrar cuántos inscritos tiene cada curso.</li>
+      </ul>
+      <p>
+        <b>Estructuras sugeridas:</b> diccionario para relacionar los cursos con sus datos, conjuntos para los inscritos de cada curso y un diccionario para consultar los cursos de cada aprendiz.
+      </p>
+      <button onclick="reveal('p3')">Ver solución (requiere clave)</button>
+      <div id="p3" class="solution">
+        <pre class="language-markup">cursos = {}
+cursos_aprendiz = {}
+
+def crear_curso():
+    codigo = input("Código del curso: ")
+
+    if codigo in cursos:
+        print("El curso ya existe")
+        return
+
+    nombre = input("Nombre del curso: ")
+    cursos[codigo] = {
+        "nombre": nombre,
+        "inscritos": set()
+    }
+    print("Curso creado")
+
+def inscribir():
+    codigo = input("Código del curso: ")
+    documento = input("Documento del aprendiz: ")
+
+    if codigo not in cursos:
+        print("Curso no encontrado")
+        return
+
+    inscritos = cursos[codigo]["inscritos"]
+
+    if documento in inscritos:
+        print("El aprendiz ya está inscrito")
+        return
+
+    inscritos.add(documento)
+
+    if documento not in cursos_aprendiz:
+        cursos_aprendiz[documento] = set()
+
+    cursos_aprendiz[documento].add(codigo)
+    print("Inscripción realizada")
+
+def listar_inscritos():
+    codigo = input("Código del curso: ")
+
+    if codigo in cursos:
+        print("Curso:", cursos[codigo]["nombre"])
+        print("Inscritos:")
+        for documento in cursos[codigo]["inscritos"]:
+            print(documento)
+    else:
+        print("Curso no encontrado")
+
+def consultar_cursos_aprendiz():
+    documento = input("Documento del aprendiz: ")
+
+    if documento in cursos_aprendiz:
+        for codigo in cursos_aprendiz[documento]:
+            print(codigo, cursos[codigo]["nombre"])
+    else:
+        print("El aprendiz no tiene cursos registrados")
+
+def resumen():
+    for codigo, datos in cursos.items():
+        cantidad = len(datos["inscritos"])
+        print(datos["nombre"], "- Inscritos:", cantidad)
+
+while True:
+    print("\\n--- CONTROL DE CURSOS ---")
+    print("1. Crear curso")
+    print("2. Inscribir aprendiz")
+    print("3. Listar inscritos")
+    print("4. Consultar cursos de aprendiz")
+    print("5. Resumen de cursos")
+    print("6. Salir")
+
+    opcion = input("Seleccione: ")
+
+    if opcion == "1":
+        crear_curso()
+    elif opcion == "2":
+        inscribir()
+    elif opcion == "3":
+        listar_inscritos()
+    elif opcion == "4":
+        consultar_cursos_aprendiz()
+    elif opcion == "5":
+        resumen()
+    elif opcion == "6":
+        break
+    else:
+        print("Opción no válida")</pre>
+        <p>
+          <b>Explicación:</b> cada curso tiene un conjunto de documentos inscritos, por lo que no se repiten aprendices dentro del mismo curso. El diccionario 
+          <code>cursos_aprendiz</code> permite hacer la consulta inversa: encontrar los cursos de una persona.
+        </p>
+      </div>
+    </div>
+    <div class="tip">
+      <b>Reto de ampliación:</b> solicita a los aprendices que agreguen validaciones para evitar precios negativos, cantidades inválidas y registros vacíos. Como siguiente fase, pueden guardar la información en archivos JSON o conectarla a una base de datos.
+    </div>
+  </section>
+</main>
+<div id="claveModal" class="password-modal" aria-hidden="true">
+  <div class="password-box" role="dialog" aria-modal="true" aria-labelledby="claveTitulo">
+    <h3 id="claveTitulo">Acceso a la solución</h3>
+    <p>Ingresa la clave del instructor para consultar esta respuesta.</p>
+    <input id="claveInput" type="password" placeholder="Escribe la clave" autocomplete="off">
+    <div class="password-actions">
+      <button type="button" class="secondary" onclick="cerrarClave()">Cancelar</button>
+      <button type="button" onclick="validarClave()">Ver solución</button>
+    </div>
+    <p id="claveError" class="password-error" role="alert"></p>
+  </div>
+</div>
+<footer>Material didáctico de apoyo · Estructuras de datos en Python
+  <br>
+  <b>Elaborado por Instructor Luis Carlos Maturana · Programa ADSO CTM</b>
+</footer>
+<script>const CLAVE_SOLUCIONES = "SENA2026";
+document.querySelectorAll(".tab-button").forEach(function(button){
+  button.addEventListener("click", function(){
+    const target = button.getAttribute("data-tab");
+    document.querySelectorAll("main>section").forEach(function(section){
+      section.classList.toggle("active-tab", section.id === target);
+    });
+    document.querySelectorAll(".tab-button").forEach(function(item){
+      item.classList.toggle("active", item === button);
+    });
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+});
+let solucionPendiente = null;
+function reveal(id){
+  const panel = document.getElementById(id);
+  if(panel.classList.contains("show")){
+    panel.classList.remove("show");
+    return;
+  }
+  solucionPendiente = id;
+  document.getElementById("claveInput").value = "";
+  document.getElementById("claveError").textContent = "";
+  const modal = document.getElementById("claveModal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.getElementById("claveInput").focus();
+}
+function cerrarClave(){
+  const modal = document.getElementById("claveModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.getElementById("claveInput").value = "";
+  solucionPendiente = null;
+}
+function validarClave(){
+  const clave = document.getElementById("claveInput").value;
+  if(clave === CLAVE_SOLUCIONES && solucionPendiente){
+    document.getElementById(solucionPendiente).classList.add("show");
+    cerrarClave();
+  }else{
+    document.getElementById("claveError").textContent = "Clave incorrecta. Inténtalo nuevamente.";
+    document.getElementById("claveInput").focus();
+    document.getElementById("claveInput").select();
+  }
+}
+document.getElementById("claveInput").addEventListener("keydown", function(event){
+  if(event.key === "Enter") validarClave();
+  if(event.key === "Escape") cerrarClave();
+});</script>
